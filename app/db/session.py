@@ -1,5 +1,5 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
+from sqlalchemy.orm import sessionmaker
 from dotenv import load_dotenv
 import os
 import psycopg2
@@ -17,9 +17,3 @@ engine = create_engine(DB_URL, echo=False,
 
 # Create the session factory
 SessionLocal = sessionmaker(bind=engine, autoflush=False)
-
-# Create declarative base
-Base = declarative_base()
-
-# Using a URL
-conn = psycopg2.connect(DB_URL)

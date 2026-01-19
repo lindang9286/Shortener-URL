@@ -1,10 +1,10 @@
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.responses import RedirectResponse
-from .db import SessionLocal
+from .db.session import SessionLocal
 from sqlalchemy.orm import Session
-from .schemas import ShortenRequest, URLResponse
+from .schemas.url import ShortenRequest
 from .services.shortener import shorten_url, get_long_url_from_code
-from .cache import redis_client
+from .cache.redis import redis_client
 
 app = FastAPI(title="URL Shortener")
 

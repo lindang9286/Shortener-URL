@@ -1,5 +1,5 @@
-from .db import SessionLocal
-from .model import URL
+from ..db.session import SessionLocal
+from ..models.urls import URL
 
 def get_url(code, db):
     try:

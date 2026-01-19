@@ -1,6 +1,6 @@
 from app.services.shortener import flush_click_count
-from app.db import SessionLocal
-from app.cache import redis_client
+from app.db.session import SessionLocal
+from app.cache.redis import redis_client
 
 
 def main():
