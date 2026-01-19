@@ -4,11 +4,11 @@ from dotenv import load_dotenv
 import secrets
 import string
 
-from app.db import SessionLocal
+from app.db.session import SessionLocal
 from sqlalchemy.orm import Session
-from app.cache import get, set
-from app.storage import get_url, create_url
-from app.model import URL
+from app.cache.redis import get, set
+from app.repository.url import get_url, create_url
+from app.models.urls import URL
 from sqlalchemy import update
 
 CLICK_COUNT_PREFIX = "click_count:"
